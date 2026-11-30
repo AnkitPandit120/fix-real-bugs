@@ -1,0 +1,54 @@
+{
+  "id": "negative-duration",
+  "title": "Read a negative duration",
+  "summary": "The duration parser accepts −1.5 seconds and gives up on −20.5 seconds.",
+  "category": "Text",
+  "difficulty": "Starter",
+  "minutes": 12,
+  "language": "JavaScript",
+  "mode": "javascript",
+  "context": "The ms package converts strings such as “2s” to a count of milliseconds. The old numeric pattern accepts signed values with a single digit before the decimal point, but rejects a second digit in that position.",
+  "task": "Fix the number pattern so a signed decimal can have more than one digit before the decimal point. Keep unit conversion and invalid-input behavior.",
+  "hints": [
+    "Trace the parse function to the regular expression that runs before parseFloat. That is where the larger negative value is lost.",
+    "Look at the digit matcher immediately after the minus sign. How many digits can it consume before the decimal point?"
+  ],
+  "reflection": "The patch changes the optional digits after the sign from at most one to a run of digits.",
+  "source": {
+    "repo": "vercel/ms",
+    "url": "https://github.com/vercel/ms/pull/111",
+    "path": "index.js",
+    "before": "fe0bae301a6c41f68a01595658a4f4f0dcba0e84",
+    "after": "2669f23e99be0bb6b65d365151884de52434301c",
+    "license": "MIT",
+    "licenseFile": "vercel-ms-MIT.txt",
+    "adaptation": "The original parser and unit constants are extracted. Unparsed inputs appear as null in the workshop."
+  },
+  "checks": [
+    {
+      "label": "Parses a negative duration with two digits",
+      "input": "-20.5s",
+      "expected": -20500
+    },
+    {
+      "label": "Parses negative half a second",
+      "input": "-.5s",
+      "expected": -500
+    },
+    {
+      "label": "Preserves a positive duration",
+      "input": "2.25s",
+      "expected": 2250
+    },
+    {
+      "label": "Preserves an integer in minutes",
+      "input": "-10m",
+      "expected": -600000
+    },
+    {
+      "label": "Leaves invalid input unmatched",
+      "input": "banana",
+      "expected": null
+    }
+  ]
+}

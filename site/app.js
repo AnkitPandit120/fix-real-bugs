@@ -4,7 +4,13 @@ const main = document.querySelector('main');
 let lessons = [];
 let selectedFilter = 'All';
 let view = 0;
+let sandbox;
 const bag = readProgress();
+
+document.querySelector('.skip').addEventListener('click', (event) => {
+  event.preventDefault();
+  main.focus();
+});
 
 function readProgress() {
   try {
@@ -57,12 +63,12 @@ function catalog() {
             <span></span><p>The result points to the changed item.</p>
           </div>
         </div>
-        <p class="art-caption">A regression from <a href="https://github.com/simonw/tools/pull/169">simonw/tools</a></p>
+        <p class="art-caption">A regression from <a href="https://github.com/simonw/tools">simonw/tools</a></p>
       </div>
     </section>
     <section class="library" id="exercises" aria-labelledby="catalog-title">
       <div class="library-head">
-        <div><h2 id="catalog-title">Exercises</h2><p class="tally">${completed} of ${lessons.length} completed</p></div>
+        <div><h2 id="catalog-title" tabindex="-1">Exercises</h2><p class="tally">${completed} of ${lessons.length} completed</p></div>
         <div class="filters" aria-label="Filter exercises">
           ${categories.map((category) => `<button type="button" aria-pressed="${selectedFilter === category}" data-category="${safe(category)}">${safe(category)}</button>`).join('')}
         </div>
@@ -107,7 +113,9 @@ async function exercise(lesson, screen) {
           ${lesson.hints.map((hint, index) => `<details><summary>Hint ${index + 1}</summary><p>${safe(hint)}</p></details>`).join('')}
           <details>
             <summary>Work locally</summary>
-            <p><a href="${safe(directory + starterName)}" download>Download the starter</a> and open it in your editor. Paste your edited code here to run the checks.</p>
+            <p>In a checkout of this repository, copy the starter and its regression test to a local workspace.</p>
+            <code class="command">npm run lesson -- ${safe(lesson.id)}</code>
+            <p><a href="${safe(directory + starterName)}" download>Download just the starter</a> if you want to edit it elsewhere and paste it back here.</p>
             <p>Source project: ${safe(lesson.source.repo)}. ${safe(lesson.source.adaptation)}</p>
           </details>
         </div>
@@ -123,6 +131,7 @@ async function exercise(lesson, screen) {
           <section class="result" aria-label="Check results">
             <h2>Check results</h2>
             <p class="status" data-testid="result-summary" role="status">Run the starter to see what fails.</p>
+            ${lesson.mode === 'css' ? '<div class="preview-scroll" role="region" aria-label="Layout preview" tabindex="0" hidden></div>' : ''}
             <ul class="check-results"></ul>
           </section>
           <div class="solution" hidden>
@@ -141,6 +150,7 @@ async function exercise(lesson, screen) {
   const solution = main.querySelector('.solution');
   const run = main.querySelector('[data-run]');
   const reset = main.querySelector('[data-reset]');
+  const preview = main.querySelector('.preview-scroll');
   const saved = bag[lesson.id];
   editor.value = typeof saved?.code === 'string' ? saved.code : initial;
   solution.hidden = !saved?.complete;
@@ -151,6 +161,10 @@ async function exercise(lesson, screen) {
     status.textContent = 'Starter restored. Run the checks to reproduce the bug.';
     delete status.dataset.state;
     results.replaceChildren();
+    if (preview) {
+      preview.replaceChildren();
+      preview.hidden = true;
+    }
     editor.focus();
   });
   solution.querySelector('details').addEventListener('toggle', async (event) => {
@@ -171,7 +185,9 @@ async function exercise(lesson, screen) {
     delete status.dataset.state;
     results.replaceChildren();
     try {
-      const outcome = await runExercise(lesson, code);
+      sandbox ??= await get('./sandbox.html', 'text');
+      if (preview) preview.hidden = false;
+      const outcome = await runExercise(lesson, code, { sandbox, preview });
       if (screen !== view) return;
       if (outcome.error) throw new Error(outcome.error);
       if (!Array.isArray(outcome.results) || outcome.results.length !== lesson.checks.length) throw new Error('Some results were missing. Run the checks again.');
@@ -180,7 +196,7 @@ async function exercise(lesson, screen) {
       status.dataset.state = allPassed ? 'pass' : 'fail';
       status.textContent = `${passed} of ${lesson.checks.length} checks passed`;
       results.innerHTML = outcome.results.map((item) => `
-        <li><span class="pill ${item.passed ? 'pass">Pass' : 'fail">Fail'}</span>${safe(item.label)}
+        <li><span class="pill ${item.passed ? 'pass' : 'fail'}">${item.passed ? 'Pass' : 'Fail'}</span>${safe(item.label)}
           ${item.passed ? '' : `<p>Expected <code>${safe(item.expected)}</code> · Observed <code>${safe(item.actual)}</code></p>`}
         </li>`).join('');
       if (allPassed) {
@@ -209,7 +225,10 @@ async function route() {
     catch (error) { if (screen === view) showError(error); }
   } else {
     catalog();
-    if (fragment === 'exercises') document.querySelector('#exercises').scrollIntoView();
+    if (fragment === 'exercises') {
+      document.querySelector('#exercises').scrollIntoView();
+      document.querySelector('#catalog-title').focus({ preventScroll: true });
+    }
     else if (fragment === 'main-content') document.querySelector('main').scrollIntoView();
     else window.scrollTo({ top: 0, behavior: 'instant' });
   }

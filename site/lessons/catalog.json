@@ -1,3 +1,7 @@
 [
-  "json-array-diff"
+  "json-array-diff",
+  "clock-change",
+  "percentage-layout",
+  "slugify-acronyms",
+  "negative-duration"
 ]

@@ -39,7 +39,7 @@ nav a:hover, .footer a:hover { text-decoration: underline; color: var(--accent-d
 .skip:focus { top: 10px; }
 main { min-height: calc(100vh - 150px); }
 .hero { display: grid; grid-template-columns: minmax(0, 1.14fr) minmax(0, .86fr); align-items: center; gap: clamp(26px, 5vw, 85px); padding-block: clamp(48px, 7vw, 97px) clamp(45px, 6vw, 84px); }
-h1 { font-size: clamp(3rem, 7vw, 5.95rem); line-height: .99; letter-spacing: -.075em; font-weight: 830; }
+h1 { font-size: clamp(3rem, 7vw, 5.95rem); line-height: .99; letter-spacing: -.055em; font-weight: 790; }
 .hero-copy p { margin: 22px 0 28px; color: var(--muted); font-size: clamp(1rem, 1.7vw, 1.17rem); max-width: 36rem; }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
 .button { background: var(--accent); color: white; text-decoration: none; border: 1px solid var(--accent); border-radius: 8px; padding: 9px 15px; font-weight: 720; min-height: 42px; display: inline-flex; align-items: center; justify-content: center; }
@@ -89,7 +89,7 @@ h2 { font-size: clamp(1.7rem, 4vw, 2.25rem); line-height: 1.13; letter-spacing: 
 .brief details { border-top: 1px solid var(--line); padding-block: 9px; }
 .brief details summary, .solution summary { font-weight: 700; }
 .command { display: block; margin-top: 7px; background: var(--blue-wash); padding: 8px; border-radius: 5px; overflow-x: auto; font-size: .8rem; }
-.editor-stack { display: grid; min-width: 0; gap: 13px; }
+.editor-stack { display: grid; grid-template-columns: minmax(0, 1fr); min-width: 0; gap: 13px; }
 .editor-top { display: flex; align-items: baseline; gap: 10px; justify-content: space-between; }
 textarea { display: block; width: 100%; min-height: 320px; padding: 14px; color: #e9efff; background: var(--code); border: 1px solid #334976; border-radius: 8px; margin: 10px 0 12px; resize: vertical; tab-size: 2; font-size: .86rem; line-height: 1.6; }
 .result .status { color: var(--muted); margin-top: 5px; }
@@ -101,12 +101,14 @@ textarea { display: block; width: 100%; min-height: 320px; padding: 14px; color:
 .check-results .pill { margin-right: 7px; }
 .solution pre { margin-bottom: 0; overflow-x: auto; background: var(--code); color: #e9efff; padding: 12px; border-radius: 8px; font-size: .85rem; }
 .solution p { margin-block: 8px; color: var(--muted); }
+.preview-scroll { max-width: 100%; overflow-x: auto; margin-top: 14px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+.layout-preview { display: block; border: 0; height: 180px; background: white; }
 .exercise-runner { border: 0; height: 850px; position: fixed; left: -10000px; top: 0; pointer-events: none; }
 .notice { margin-block: 40px; }
 [hidden] { display: none !important; }
 @media (max-width: 760px) {
   .shell { width: calc(100% - 32px); }
-  .hero, .workbench { grid-template-columns: 1fr; }
+  .hero, .workbench { grid-template-columns: minmax(0, 1fr); }
   .hero-art { max-width: 520px; }
   .lesson-row { grid-template-columns: minmax(0, 1fr) auto; gap: 6px 14px; }
   .lesson-row .row-category { grid-column: 1 / -1; }

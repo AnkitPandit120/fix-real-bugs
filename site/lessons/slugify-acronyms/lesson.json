@@ -1,0 +1,49 @@
+{
+  "id": "slugify-acronyms",
+  "title": "Keep plural acronyms together",
+  "summary": "Turning a heading into a URL splits “APIs” into “ap-is”.",
+  "category": "Text",
+  "difficulty": "Starter",
+  "minutes": 12,
+  "language": "JavaScript",
+  "mode": "javascript",
+  "context": "A section heading becomes a URL slug. The decamelize helper should split joined words such as APISection, but API followed by a plural s should remain a single word.",
+  "task": "Change the acronym split so “APIs” becomes “apis” while “APISection” still becomes “api-section”.",
+  "hints": [
+    "Find the last regular expression in decamelize. What makes the lowercase s match its pattern?",
+    "Treat the plural s specially in the lowercase character class. Keep the ability to split when the acronym is followed by a full word."
+  ],
+  "reflection": "The upstream change excludes lowercase s in the last acronym pattern and adds three examples to the tests.",
+  "source": {
+    "repo": "sindresorhus/slugify",
+    "url": "https://github.com/sindresorhus/slugify/pull/69",
+    "path": "index.js",
+    "before": "2cc3aff7a4fc1d5159394c874cce2d0a778269a5",
+    "after": "1aaea23c4825745bb426105998a195eaa2909e8e",
+    "license": "MIT",
+    "licenseFile": "sindresorhus-slugify-MIT.txt",
+    "adaptation": "The decamelize helper is extracted as written. The surrounding slug formatter is simplified to ASCII for this exercise."
+  },
+  "checks": [
+    {
+      "label": "Keeps a plural acronym whole",
+      "input": "APIs",
+      "expected": "apis"
+    },
+    {
+      "label": "Splits an acronym before a word",
+      "input": "APISection",
+      "expected": "api-section"
+    },
+    {
+      "label": "Keeps a plural acronym inside a title",
+      "input": "Util APIs",
+      "expected": "util-apis"
+    },
+    {
+      "label": "Preserves ordinary camel case",
+      "input": "fooBar",
+      "expected": "foo-bar"
+    }
+  ]
+}

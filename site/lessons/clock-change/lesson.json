@@ -1,0 +1,85 @@
+{
+  "id": "clock-change",
+  "title": "Find the right Sunday",
+  "summary": "California’s clock change appears a week late when the month starts on Sunday.",
+  "category": "Dates",
+  "difficulty": "Starter",
+  "minutes": 10,
+  "language": "JavaScript",
+  "mode": "javascript",
+  "context": "The California clock-change page used an arithmetic shortcut to find the first Sunday in November and the second Sunday in March. In 2026 both months start on a Sunday.",
+  "task": "Correct getYearChanges so it returns the actual change dates, including when the first of the month is Sunday.",
+  "hints": [
+    "What number does getDay() return for a Sunday?",
+    "Try writing out the offset when the first is a Saturday, then when it is Sunday. Sunday should close the preceding week in this formula."
+  ],
+  "reflection": "Treating Sunday as 7 in these formulas keeps the computed date in the intended week.",
+  "source": {
+    "repo": "simonw/tools",
+    "url": "https://github.com/simonw/tools/pull/251",
+    "path": "california-clock-change.html",
+    "before": "92feecd50241700199cb28f2862edcd346a4dea8",
+    "after": "181166fe79f697569e96f05e44f71d9a652146ff",
+    "license": "Apache-2.0",
+    "licenseFile": "simonw-tools-Apache-2.0.txt",
+    "adaptation": "The date calculation is extracted from the original app. The workshop displays month and day for a given year."
+  },
+  "checks": [
+    {
+      "label": "2026 starts both relevant months on Sunday",
+      "input": 2026,
+      "expected": [
+        [
+          3,
+          8
+        ],
+        [
+          11,
+          1
+        ]
+      ]
+    },
+    {
+      "label": "2020 starts November on Sunday",
+      "input": 2020,
+      "expected": [
+        [
+          3,
+          8
+        ],
+        [
+          11,
+          1
+        ]
+      ]
+    },
+    {
+      "label": "2024 uses the usual calculation",
+      "input": 2024,
+      "expected": [
+        [
+          3,
+          10
+        ],
+        [
+          11,
+          3
+        ]
+      ]
+    },
+    {
+      "label": "2025 uses the usual calculation",
+      "input": 2025,
+      "expected": [
+        [
+          3,
+          9
+        ],
+        [
+          11,
+          2
+        ]
+      ]
+    }
+  ]
+}

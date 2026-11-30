@@ -4,12 +4,18 @@
   "private": true,
   "description": "A public workshop for fixing real bugs from open-source history.",
   "type": "module",
-  "engines": { "node": ">=22" },
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "dev": "node bin/dev.mjs",
-    "test": "playwright test"
+    "test": "playwright test",
+    "lesson": "node bin/lesson.mjs prepare",
+    "check": "node bin/lesson.mjs check",
+    "proof": "node bin/proof.mjs"
   },
   "devDependencies": {
-    "@playwright/test": "1.65.1"
+    "@playwright/test": "1.65.1",
+    "bug-to-test-cli": "https://github.com/AnkitPandit120/bug-to-test/releases/download/v0.1.1/bug-to-test-cli-0.1.1.tgz"
   }
 }

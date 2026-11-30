@@ -1,0 +1,64 @@
+{
+  "id": "percentage-layout",
+  "title": "Fit the form on a phone",
+  "summary": "A percentage calculator keeps every control on one crowded row on narrow screens.",
+  "category": "Layout",
+  "difficulty": "Starter",
+  "minutes": 12,
+  "language": "CSS",
+  "mode": "css",
+  "context": "At 390 px wide, the label, input, and checkbox try to share one line. The fields need room to wrap on phones while keeping the existing desktop rules.",
+  "task": "Use a mobile rule so the row can wrap, the field can shrink, and adjacent controls keep an 8 px gap.",
+  "hints": [
+    "Look for the flex container and the min-width inherited by its children.",
+    "Put the changes inside a media query so the existing layout rules still apply on wider screens."
+  ],
+  "reflection": "The fix adds a media query at 480 px. It lets the row wrap and removes the children’s fixed sizing constraints.",
+  "source": {
+    "repo": "simonw/tools",
+    "url": "https://github.com/simonw/tools/pull/252",
+    "path": "percentage-recalculator.html",
+    "before": "87708c1ceb923c4866f22ee94f70552570507c84",
+    "after": "417e7ad6970acf77842caa52d1eb00c4761f1c5f",
+    "license": "Apache-2.0",
+    "licenseFile": "simonw-tools-Apache-2.0.txt",
+    "adaptation": "The form rules are copied from the original app. A small fixture shows the same controls in a 390 px browser viewport."
+  },
+  "checks": [
+    {
+      "label": "The row can wrap",
+      "selector": ".percentage-row",
+      "property": "flex-wrap",
+      "expected": "wrap"
+    },
+    {
+      "label": "The row uses an 8 px gap",
+      "selector": ".percentage-row",
+      "property": "column-gap",
+      "expected": "8px"
+    },
+    {
+      "label": "The input can shrink",
+      "selector": ".percentage-row input[type=\"number\"]",
+      "property": "min-width",
+      "expected": "0px"
+    },
+    {
+      "label": "The checkbox group can shrink",
+      "selector": ".checkbox-container",
+      "property": "min-width",
+      "expected": "auto"
+    },
+    {
+      "label": "The original row styling stays applied",
+      "selector": ".percentage-row",
+      "property": "border-top-left-radius",
+      "expected": "5px"
+    }
+  ],
+  "fixture": {
+    "width": 390,
+    "css": "* { box-sizing: border-box; } body { margin: 14px; font: 15px system-ui; color: #172240; } h1 { font-size: 16px; margin: 0 0 10px; }",
+    "html": "<h1>Percentage calculator</h1><div class=\"percentage-row\"><label for=\"amount\">Percentage</label><input id=\"amount\" type=\"number\" value=\"25\"><label class=\"checkbox-container\"><input type=\"checkbox\" checked><span>Include</span></label></div>"
+  }
+}
