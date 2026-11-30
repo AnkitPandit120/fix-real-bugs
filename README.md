@@ -8,6 +8,8 @@ Learn by fixing real bugs from open-source history. Reproduce the failure, edit 
 
 Open the workshop, choose **Find the changed array item**, and run the starter. The checks show where the old behavior differs from the expected result. After your edit passes, open the original pull request and compare your approach. The browser remembers your edits and completed exercises.
 
+For a walkthrough of the first exercise, read [Debug a JSON diff with a real open-source regression on DEV](https://dev.to/techsfc/debug-a-json-diff-with-a-real-open-source-regression-5d78).
+
 To run the workshop locally with Node.js 22 or 24:
 
 ```sh
@@ -42,7 +44,7 @@ npm run check -- json-array-diff
 
 Edit `workspace/json-array-diff/solution.js` and repeat the final command. Preparing an existing workspace preserves your edits. The workspace includes a standalone Playwright regression spec and the upstream license. The test uses the fixture and candidate file beside it, so it can run in an existing Playwright project without the workshop server.
 
-Install the optional tutor and authoring skill for your coding agents:
+Install the optional [tutor and authoring skill on Skills.sh](https://skills.sh/ankitpandit120/fix-real-bugs/fix-real-bugs) for your coding agents:
 
 ```sh
 npx skills add AnkitPandit120/fix-real-bugs --skill fix-real-bugs
