@@ -220,6 +220,7 @@ async function route() {
   const fragment = window.location.hash.slice(1);
   const lesson = lessons.find((entry) => entry.id === fragment);
   if (lesson) {
+    main.innerHTML = '<p class="notice" role="status">Opening exercise…</p>';
     window.scrollTo({ top: 0, behavior: 'instant' });
     try { await exercise(lesson, screen); }
     catch (error) { if (screen === view) showError(error); }

@@ -73,3 +73,22 @@ test('records completion on the catalog', async ({ page }) => {
   await page.getByRole('link', { name: 'All exercises' }).click();
   await expect(page.getByText('1 of 5 completed')).toBeVisible();
 });
+
+test('a slow lesson switch removes the previous editor while the next starter loads', async ({ page }) => {
+  await page.goto(site.origin + '/#json-array-diff');
+  await expect(editor(page)).toBeVisible();
+  let release;
+  const blocked = new Promise((resolve) => { release = resolve; });
+  await page.route('**/lessons/clock-change/starter.js', async (route) => {
+    await blocked;
+    await route.continue();
+  });
+  await page.evaluate(() => { location.hash = 'clock-change'; });
+  try {
+    await expect(page.getByRole('status')).toHaveText('Opening exercise…');
+    await expect(run(page)).toHaveCount(0);
+  } finally { release(); }
+  await expect(page.getByRole('heading', { name: 'Find the right Sunday' })).toBeVisible();
+  await run(page).click();
+  await expect(summary(page)).toHaveAttribute('data-state', 'fail');
+});
