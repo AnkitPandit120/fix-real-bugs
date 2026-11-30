@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval'; style-src 'unsafe-inline'; worker-src blob:; base-uri 'none'; form-action 'none'">
+<title>Exercise runner</title>
+<body>
+<script>
+  function judge({ code, checks }) {
+    try {
+      const solve = new Function('input', code + '\nreturn solve(input);');
+      const results = checks.map(({ label, input, expected }) => {
+        const value = solve(structuredClone(input));
+        const actual = JSON.stringify(value);
+        return { label, actual: actual === undefined ? 'undefined' : actual.slice(0, 500),
+          expected: JSON.stringify(expected), passed: actual === JSON.stringify(expected) };
+      });
+      self.postMessage({ results });
+    } catch (error) {
+      self.postMessage({ error: String(error.message ?? error).slice(0, 500) });
+    }
+  }
+
+  addEventListener('message', ({ source, data }) => {
+    if (source !== parent || data?.type !== 'exercise') return;
+    const reply = (payload) => parent.postMessage({ type: 'results', token: data.token, ...payload }, '*');
+    if (data.mode === 'css') {
+      try {
+        const base = document.createElement('style');
+        base.textContent = data.fixture.css;
+        const candidate = document.createElement('style');
+        candidate.textContent = data.code;
+        document.head.append(base, candidate);
+        const sample = document.createElement('main');
+        sample.innerHTML = data.fixture.html;
+        document.body.append(sample);
+        const results = data.checks.map(({ label, selector, property, expected }) => {
+          const element = sample.querySelector(selector);
+          const actual = element ? getComputedStyle(element).getPropertyValue(property) : 'Element missing';
+          return { label, actual, expected, passed: actual === expected };
+        });
+        reply({ results });
+      } catch (error) { reply({ error: String(error.message ?? error).slice(0, 500) }); }
+      return;
+    }
+    const blob = new Blob(['onmessage = ({ data }) => (' + judge.toString() + ')(data);'], { type: 'text/javascript' });
+    const url = URL.createObjectURL(blob);
+    const worker = new Worker(url);
+    const timer = setTimeout(() => finish({ error: 'The code ran for too long. Check for a loop that never ends.' }), 1800);
+    function finish(payload) {
+      clearTimeout(timer);
+      worker.terminate();
+      URL.revokeObjectURL(url);
+      reply(payload);
+    }
+    worker.onmessage = ({ data }) => finish(data);
+    worker.onerror = () => finish({ error: 'The browser could not run this code.' });
+    worker.postMessage({ code: data.code, checks: data.checks });
+  }, { once: true });
+</script>
+</body>
+</html>

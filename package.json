@@ -1,0 +1,15 @@
+{
+  "name": "fix-real-bugs",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A public workshop for fixing real bugs from open-source history.",
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "dev": "node bin/dev.mjs",
+    "test": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.1"
+  }
+}

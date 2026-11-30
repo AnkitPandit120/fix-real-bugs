@@ -1,0 +1,6 @@
+node_modules/
+test-results/
+playwright-report/
+proof/
+workspace/
+.DS_Store

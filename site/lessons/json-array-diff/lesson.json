@@ -1,0 +1,156 @@
+{
+  "id": "json-array-diff",
+  "title": "Find the changed array item",
+  "summary": "A JSON comparison points to an entire array when only one item changed.",
+  "category": "Data",
+  "difficulty": "Starter",
+  "minutes": 15,
+  "language": "JavaScript",
+  "mode": "javascript",
+  "context": "You are reviewing two JSON exports. The diff shows the whole items array as modified, which hides the position of the actual change. This lesson uses a focused extract from Simon Willison’s JSON Diff tool.",
+  "task": "Implement the change inside deepDiff. When both values are arrays, report the index of each added, removed, or modified item. Preserve the existing paths for ordinary properties.",
+  "hints": [
+    "Trace the branch that handles two arrays. Which path does it record when their serialized values differ?",
+    "Compare each index independently. An index past the end of either array represents an addition or removal."
+  ],
+  "reflection": "The original fix introduced a recursive array comparison. It also handles arrays nested within arrays and fields inside array elements.",
+  "source": {
+    "repo": "simonw/tools",
+    "url": "https://github.com/simonw/tools/pull/169",
+    "path": "json-diff.html",
+    "before": "38ba0fd169541c92f6edbfe15a1f2b89bf9e54e5",
+    "after": "f98c630bbb2b7e1004a0a184274d88c3f9ab86df",
+    "license": "Apache-2.0",
+    "licenseFile": "simonw-tools-Apache-2.0.txt",
+    "adaptation": "The comparison functions are extracted from the HTML app. The workshop harness compares the reported paths and change types."
+  },
+  "checks": [
+    {
+      "label": "Reports a changed second item as items[1]",
+      "input": [
+        {
+          "items": [
+            1,
+            2
+          ]
+        },
+        {
+          "items": [
+            1,
+            3
+          ]
+        }
+      ],
+      "expected": [
+        [
+          "items[1]",
+          "modified"
+        ]
+      ]
+    },
+    {
+      "label": "Finds an item added at the end",
+      "input": [
+        {
+          "items": [
+            "a"
+          ]
+        },
+        {
+          "items": [
+            "a",
+            "b"
+          ]
+        }
+      ],
+      "expected": [
+        [
+          "items[1]",
+          "added"
+        ]
+      ]
+    },
+    {
+      "label": "Finds an item removed from the end",
+      "input": [
+        {
+          "items": [
+            1,
+            2
+          ]
+        },
+        {
+          "items": [
+            1
+          ]
+        }
+      ],
+      "expected": [
+        [
+          "items[1]",
+          "removed"
+        ]
+      ]
+    },
+    {
+      "label": "Keeps regular object paths",
+      "input": [
+        {
+          "name": "Ada"
+        },
+        {
+          "name": "Grace"
+        }
+      ],
+      "expected": [
+        [
+          "name",
+          "modified"
+        ]
+      ]
+    },
+    {
+      "label": "Returns no changes for identical arrays",
+      "input": [
+        {
+          "items": [
+            1,
+            2
+          ]
+        },
+        {
+          "items": [
+            1,
+            2
+          ]
+        }
+      ],
+      "expected": []
+    },
+    {
+      "label": "Reports a change inside an object in the array",
+      "input": [
+        {
+          "items": [
+            {
+              "name": "Ada"
+            }
+          ]
+        },
+        {
+          "items": [
+            {
+              "name": "Grace"
+            }
+          ]
+        }
+      ],
+      "expected": [
+        [
+          "items[0].name",
+          "modified"
+        ]
+      ]
+    }
+  ]
+}
