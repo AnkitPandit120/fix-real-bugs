@@ -4,6 +4,8 @@ Learn by fixing real bugs from open-source history. Reproduce the failure, edit 
 
 ## Try a lesson
 
+[Open the live workshop](https://ankitpandit120.github.io/fix-real-bugs/) to work through any exercise in your browser.
+
 Open the workshop, choose **Find the changed array item**, and run the starter. The checks show where the old behavior differs from the expected result. After your edit passes, open the original pull request and compare your approach. The browser remembers your edits and completed exercises.
 
 To run the workshop locally with Node.js 22 or 24:
@@ -40,6 +42,14 @@ npm run check -- json-array-diff
 
 Edit `workspace/json-array-diff/solution.js` and repeat the final command. Preparing an existing workspace preserves your edits. The workspace includes a standalone Playwright regression spec and the upstream license. The test uses the fixture and candidate file beside it, so it can run in an existing Playwright project without the workshop server.
 
+Install the optional tutor and authoring skill for your coding agents:
+
+```sh
+npx skills add AnkitPandit120/fix-real-bugs --skill fix-real-bugs
+```
+
+Example prompt: “Use Fix Real Bugs to give me one hint about the first failing JSON diff check.”
+
 ## Reproduce the evidence
 
 ```sh
@@ -49,5 +59,7 @@ npm run proof -- percentage-layout    # one lesson
 ```
 
 The first command tests the catalog, editor, browser outcomes, and local workspaces. The second uses [Bug to Test](https://github.com/AnkitPandit120/bug-to-test) to run the same generated Playwright spec against a starter instance and a fixed reference instance. It produces a report and screenshots beneath `proof/`. These reports verify the exercises made from source extracts, which are identified in each report's upstream metadata.
+
+`npm run build` produces the static website and bundled source licenses in `dist/`. GitHub Pages publishes it after the browser checks pass.
 
 See [Contributing](CONTRIBUTING.md) to add a case. Fix Real Bugs and its original materials are MIT licensed. Extracted code retains its upstream license, recorded with each lesson and in [licenses](licenses).

@@ -4,3 +4,4 @@ playwright-report/
 proof/
 workspace/
 .DS_Store
+dist/

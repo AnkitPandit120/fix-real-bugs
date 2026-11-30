@@ -12,7 +12,8 @@
     "test": "playwright test",
     "lesson": "node bin/lesson.mjs prepare",
     "check": "node bin/lesson.mjs check",
-    "proof": "node bin/proof.mjs"
+    "proof": "node bin/proof.mjs",
+    "build": "node bin/build.mjs"
   },
   "devDependencies": {
     "@playwright/test": "1.65.1",
